@@ -23,6 +23,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Credenciais inválidas" }, { status: 401 });
   }
 
+  if (!user.passwordHash) {
+    return NextResponse.json({ error: "Credenciais inválidas" }, { status: 401 });
+  }
   const ok = await verifyPassword(password, user.passwordHash);
   if (!ok) {
     return NextResponse.json({ error: "Credenciais inválidas" }, { status: 401 });
