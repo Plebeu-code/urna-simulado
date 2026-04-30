@@ -1,3 +1,7 @@
+<div align="center">
+
+![Urna Simulado Banner](public/banner.png)
+
 # Urna Simulado
 
 [![CI](https://github.com/Plebeu-code/urna-simulado/actions/workflows/ci.yml/badge.svg)](https://github.com/Plebeu-code/urna-simulado/actions/workflows/ci.yml)
@@ -6,25 +10,12 @@
 [![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js)](https://nextjs.org)
 [![Ethereum](https://img.shields.io/badge/Ethereum-Hardhat-3C3C3D?logo=ethereum)](https://hardhat.org)
 
-Réplica da urna eletrônica brasileira com votos registrados em smart contract na blockchain Ethereum. Cada voto é gravado de forma imutável e auditável publicamente — sem depender do servidor.
+**Réplica da urna eletrônica brasileira com votos registrados em smart contract na blockchain Ethereum.**  
+Cada voto é gravado de forma imutável e auditável publicamente — sem depender do servidor.
 
-## Demo
+</div>
 
-| Tela | Descrição |
-|------|-----------|
-| Urna | Interface idêntica à urna do TSE — teclado numérico, confirmação, voto em branco |
-| Comprovante | Exibe o hash da transação e o bloco Ethereum do voto |
-| Verificação pública | Qualquer pessoa pode auditar `/verificar/[id]` sem login |
-
-## Stack
-
-| Camada | Tecnologia |
-|--------|-----------|
-| Frontend + API | Next.js 14 (App Router) |
-| Blockchain | Solidity · Hardhat · Ethers.js v6 |
-| Banco | Prisma + SQLite |
-| Auth | MetaMask (SIWE) + JWT |
-| Estilo | Tailwind CSS · Framer Motion |
+---
 
 ## Como funciona
 
@@ -40,12 +31,37 @@ Eleitor conecta MetaMask  →  assina mensagem (sem gas)  →  sessão JWT criad
                        Comprovante: txHash + bloco + contrato
 ```
 
-**Privacidade:** o voto é gravado como `keccak256(SHA-256(userId|electionId|secret))` — nem o servidor consegue associar um voto a um eleitor.
+> **Privacidade:** o voto é gravado como `keccak256(SHA-256(userId|electionId|secret))` — nem o servidor consegue associar um voto a um eleitor.
+
+---
+
+## Demo
+
+| Tela | Descrição |
+|------|-----------|
+| **Urna** | Interface idêntica à urna do TSE — teclado numérico, confirmação, voto em branco |
+| **Comprovante** | Exibe o hash da transação e o bloco Ethereum do voto |
+| **Verificação pública** | Qualquer pessoa pode auditar `/verificar/[id]` sem login |
+
+---
+
+## Stack
+
+| Camada | Tecnologia |
+|--------|-----------|
+| Frontend + API | Next.js 14 (App Router) |
+| Blockchain | Solidity · Hardhat · Ethers.js v6 |
+| Banco | Prisma + SQLite |
+| Auth | MetaMask (SIWE) + JWT |
+| Estilo | Tailwind CSS · Framer Motion |
+
+---
 
 ## Pré-requisitos
 
 - Node.js 18+
 - npm 9+
+- MetaMask (extensão de browser)
 
 ## Instalação
 
@@ -98,7 +114,9 @@ npx tsx prisma/sync-blockchain.ts
 
 Acesse `http://localhost:3000`
 
-## Estrutura
+---
+
+## Estrutura do projeto
 
 ```
 ├── app/
@@ -117,6 +135,8 @@ Acesse `http://localhost:3000`
     └── schema.prisma
 ```
 
+---
+
 ## Smart Contract
 
 **`VotingSystem.sol`** — principais funções:
@@ -130,6 +150,8 @@ Acesse `http://localhost:3000`
 | `getTotalVotes` | público | Total de votos de uma eleição |
 | `getVoteCount` | público | Votos de um candidato específico |
 | `getElection` | público | Dados da eleição |
+
+---
 
 ## Deploy na Sepolia (testnet)
 
@@ -147,6 +169,8 @@ npm run deploy:sepolia
 npx hardhat verify --network sepolia <ENDEREÇO>
 ```
 
+---
+
 ## Testes
 
 ```bash
@@ -155,9 +179,14 @@ cd blockchain
 npx hardhat test
 ```
 
+---
+
 ## Contribuindo
 
-Contribuições são bem-vindas. Abra uma issue antes de enviar um PR com mudanças grandes.
+Contribuições são bem-vindas! Leia o [CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir um PR.  
+Abra uma issue antes de enviar mudanças grandes.
+
+---
 
 ## Licença
 
