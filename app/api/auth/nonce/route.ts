@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { generateNonce } from "@/lib/nonce-store";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
+import { buildSignMessage } from "@/lib/siwe-message";
 
 export async function GET(req: Request) {
   const rl = rateLimit(`nonce:${clientIp(req)}`, 20, 60_000);
@@ -21,12 +22,3 @@ export async function GET(req: Request) {
   return NextResponse.json({ nonce, message });
 }
 
-export function buildSignMessage(address: string, nonce: string): string {
-  return (
-    `Bem-vindo à Urna Simulado!\n\n` +
-    `Assine esta mensagem para autenticar sua carteira.\n` +
-    `Nenhuma transação será feita.\n\n` +
-    `Endereço: ${address}\n` +
-    `Nonce: ${nonce}`
-  );
-}
