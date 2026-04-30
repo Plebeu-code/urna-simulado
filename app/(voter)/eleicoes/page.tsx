@@ -4,6 +4,9 @@ import { getSession } from "@/lib/auth";
 import { listEligibleElections } from "@/lib/rbac";
 import { prisma } from "@/lib/prisma";
 import { FadeIn } from "@/components/ui/Motion";
+import type { Election } from "@prisma/client";
+
+type ElectionWithVoted = Election & { hasVoted: boolean };
 
 export default async function EleicoesListPage() {
   const session = await getSession();
@@ -66,7 +69,7 @@ export default async function EleicoesListPage() {
           </FadeIn>
         ) : (
           <div className="grid md:grid-cols-2 gap-5 mt-6">
-            {open.map((e, i) => (
+            {open.map((e: ElectionWithVoted, i: number) => (
               <FadeIn key={e.id} delay={i * 0.08}>
                 <div className="group relative glass rounded-2xl p-6 flex flex-col overflow-hidden h-full">
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 pointer-events-none"
@@ -134,7 +137,7 @@ export default async function EleicoesListPage() {
           </FadeIn>
 
           <div className="grid md:grid-cols-2 gap-4">
-            {closed.map((e, i) => (
+            {closed.map((e: ElectionWithVoted, i: number) => (
               <FadeIn key={e.id} delay={i * 0.06}>
                 <div className="relative glass rounded-2xl p-5 flex flex-col gap-4 border border-white/5 opacity-90 hover:opacity-100 transition">
                   <div className="flex items-start justify-between gap-3">
