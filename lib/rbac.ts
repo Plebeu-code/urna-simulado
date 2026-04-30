@@ -52,7 +52,7 @@ export async function checkEligibility(userId: string, electionId: string): Prom
 
 export async function listEligibleElections(userId: string) {
   const user = await prisma.user.findUnique({ where: { id: userId } });
-  if (!user || user.role !== "VOTER" || !user.emailVerified) return [];
+  if (!user || user.role !== "VOTER" || !user.emailVerified) return { open: [], closed: [] };
 
   const locationFilter = [
     { OR: [{ uf: null }, { uf: user.uf }] },

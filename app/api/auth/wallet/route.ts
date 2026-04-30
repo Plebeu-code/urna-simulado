@@ -4,7 +4,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { setSessionCookie } from "@/lib/auth";
 import { consumeNonce, generateNonce } from "@/lib/nonce-store";
-import { buildSignMessage } from "@/app/api/auth/nonce/route";
+import { buildSignMessage } from "@/lib/siwe-message";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
 
 // ─── Schemas ───────────────────────────────────────────────────────────────────
