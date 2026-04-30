@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+blockchain/node_modules/
+
+# Build
+.next/
+dist/
+out/
+
+# Blockchain build artifacts
+blockchain/artifacts/
+blockchain/cache/
+blockchain/typechain-types/
+
+# Environment — never commit
+.env
+.env.local
+.env*.local
+
+# Database
+prisma/dev.db
+prisma/dev.db-journal
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor
+.vscode/settings.json
+.idea/
+
+# Next.js
+next-env.d.ts
+
+.claude/
+cookies.txt
+tsconfig.tsbuildinfo

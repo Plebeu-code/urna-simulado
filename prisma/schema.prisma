@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Role: "ADMIN" | "CANDIDATE" | "VOTER"
+// ElectionStatus: "DRAFT" | "OPEN" | "CLOSED"
+// (SQLite não suporta enum — validado em TypeScript via lib/roles.ts)
+
+model User {
+  id               String             @id @default(cuid())
+  name             String
+  cpf              String             @unique
+  email            String             @unique
+  passwordHash     String?
+  walletAddress    String?            @unique
+  role             String             @default("VOTER")
+  uf               String
+  cidade           String
+  cep              String?
+  bairro           String?
+  logradouro       String?
+  photoUrl         String?
+  bio              String?
+  emailVerified    DateTime?
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  candidatures     Candidate[]
+  tokens           VerificationCode[]
+  createdElections Election[]         @relation("ElectionCreator")
+}
+
+model VerificationCode {
+  id        String   @id @default(cuid())
+  userId    String
+  codeHash  String
+  type      String
+  attempts  Int      @default(0)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+}
+
+model Election {
+  id          String      @id @default(cuid())
+  title       String
+  description String?
+  cargo       String
+  uf          String?
+  cidade      String?
+  status      String      @default("DRAFT")
+  startsAt    DateTime
+  endsAt      DateTime
+  allowBlank  Boolean     @default(true)
+  numberLen   Int         @default(2)
+  createdById String
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  createdBy   User        @relation("ElectionCreator", fields: [createdById], references: [id])
+  candidates  Candidate[]
+  votes       Vote[]
+}
+
+model Candidate {
+  id         String   @id @default(cuid())
+  electionId String
+  userId     String
+  number     Int
+  ballotName String
+  party      String?
+  createdAt  DateTime @default(now())
+  election   Election @relation(fields: [electionId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id])
+  votes      Vote[]
+
+  @@unique([electionId, number])
+  @@unique([electionId, userId])
+}
+
+model Vote {
+  id          String     @id @default(cuid())
+  electionId  String
+  voterHash   String
+  candidateId String?
+  isBlank     Boolean    @default(false)
+  isNull      Boolean    @default(false)
+  txHash      String?
+  blockNumber Int?
+  votedAt     DateTime   @default(now())
+  election    Election   @relation(fields: [electionId], references: [id], onDelete: Cascade)
+  candidate   Candidate? @relation(fields: [candidateId], references: [id])
+
+  @@unique([electionId, voterHash])
+  @@index([electionId])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  entity    String
+  entityId  String?
+  metadata  String?
+  createdAt DateTime @default(now())
+}
