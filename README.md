@@ -1,5 +1,11 @@
 # Urna Simulado
 
+[![CI](https://github.com/Plebeu-code/urna-simulado/actions/workflows/ci.yml/badge.svg)](https://github.com/Plebeu-code/urna-simulado/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-6d28d9.svg)](LICENSE)
+[![Solidity](https://img.shields.io/badge/Solidity-0.8.24-363636?logo=solidity)](blockchain/contracts/VotingSystem.sol)
+[![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js)](https://nextjs.org)
+[![Ethereum](https://img.shields.io/badge/Ethereum-Hardhat-3C3C3D?logo=ethereum)](https://hardhat.org)
+
 Réplica da urna eletrônica brasileira com votos registrados em smart contract na blockchain Ethereum. Cada voto é gravado de forma imutável e auditável publicamente — sem depender do servidor.
 
 ## Demo
